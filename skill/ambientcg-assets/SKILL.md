@@ -28,3 +28,7 @@ official v3 assets endpoint and does not require an ambientCG account.
 
 `download_ambientcg_asset` returns an `asset_descriptor` with the local archive, CC0 attribution,
 and source download metadata. Pass that descriptor to a DCC adapter import skill.
+
+Downloads replace an existing archive with the same filename in `output_dir`,
+although the download tool is currently marked non-destructive. Use a separate
+directory for each same-name download or back up the existing file first.

@@ -60,6 +60,9 @@ the `review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
 Search and download ambientCG assets.
 
 This skill uses the public ambientCG API and stores downloaded archives on disk.
+Downloads replace an existing archive with the same filename in `output_dir`,
+although the download tool is currently marked non-destructive. Use a separate
+directory for each same-name download or back up the existing file first.
 
 ## Install
 
