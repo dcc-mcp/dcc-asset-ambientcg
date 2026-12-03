@@ -10,14 +10,17 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11.15", "3.12.16"]
     env:
-      RUN_LIVE_API_SMOKE: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+      RUN_LIVE_API_SMOKE: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.python == '3.12.16' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: loonghao/vx@debe4f035713d28366ec0c322e0b87de2a25d2f2 # v0.9.34
         with:
-          python-version: "3.11"
-      - run: python -m pip install --upgrade pip dcc-mcp-core pyyaml
-      - run: python -m compileall skill tests
-      - run: python tests/smoke_test.py
+          version: "0.9.34"
+          cache: false
+      - run: vx just@1.58 test ${{ matrix.python }}
 

@@ -76,3 +76,10 @@ dccmcp marketplace install dcc-asset-ambientcg
 - `search_ambientcg_assets`
 - `list_ambientcg_downloads`
 - `download_ambientcg_asset`
+
+## Development checks
+
+Run `vx just@1.58 test` for the default Python 3.12.16 checks, or
+`vx just@1.58 test 3.11.15` for the other CI version. The recipe uses
+VX-managed Python and uv. Set `RUN_LIVE_API_SMOKE=true` to also query the
+public ambientCG API; scheduled and manually dispatched CI runs do this once.
